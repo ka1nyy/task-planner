@@ -1,0 +1,20 @@
+name = "task-planner"
+main = "src/worker.js"
+compatibility_date = "2026-09-21"
+
+[assets]
+directory = "./public"
+
+# No database_id: the first `wrangler deploy`, or the Deploy to Cloudflare button, creates the
+# database and records its id.
+[[d1_databases]]
+binding = "DB"
+database_name = "task-planner"
+migrations_dir = "migrations"
+
+[vars]
+# Decides what "today" and "now" mean for the planner.
+TIMEZONE = "Asia/Almaty"
+# plan_day places tasks between these times unless told otherwise.
+DAY_START = "09:00"
+DAY_END = "21:00"
