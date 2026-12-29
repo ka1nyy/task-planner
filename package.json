@@ -1,0 +1,44 @@
+{
+  "name": "task-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Day planner that keeps each day as Markdown, edited from the browser and by MCP clients at the same time, on Cloudflare Workers and D1",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "demo": "node scripts/demo.js",
+    "build": "wrangler deploy --dry-run --outdir dist",
+    "build:demo": "node scripts/build-demo.js",
+    "test": "npm run build --silent && node --test \"test/*.test.js\"",
+    "lint": "eslint . && prettier --check .",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "deploy": "npm run db:migrate && wrangler deploy"
+  },
+  "cloudflare": {
+    "bindings": {
+      "API_TOKEN": {
+        "description": "The password for the page and for MCP clients. Use a long random string, for example from `openssl rand -hex 32`."
+      },
+      "TIMEZONE": {
+        "description": "Your time zone, such as `Europe/Berlin`. It decides what \"today\" is."
+      }
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "esbuild": "0.28.2",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "sql.js": "1.17.0",
+    "wrangler": "^4.177.0"
+  }
+}
