@@ -1,0 +1,49 @@
+<p class="demo-note">
+  <span>
+    Live demo: the planner's Worker code runs in this tab on SQLite compiled to WebAssembly. Nothing
+    is sent anywhere, and the made-up week stays in this browser. Its clock is set to late morning,
+    so the date may differ from yours.
+  </span>
+  <a href="#console" class="to-console">MCP client</a>
+  <a href="https://github.com/ka1nyy/task-planner">Source</a>
+</p>
+<aside id="console" aria-labelledby="console-title">
+  <h2 id="console-title">MCP client</h2>
+  <p>
+    Each button sends a JSON-RPC request to <code>/mcp</code>, as an MCP client does over HTTP. It
+    reaches the same commands and the same database as the page.
+  </p>
+  <div class="console-actions">
+    <button data-scenario="read">Read today<code>get_plan</code></button>
+    <button data-scenario="add">Add a task<code>add_items</code></button>
+    <button data-scenario="plan">Plan the day<code>plan_day</code></button>
+    <button data-scenario="complete">Complete a task<code>update_task</code></button>
+    <button data-scenario="carryOver">Carry over<code>carry_over</code></button>
+    <button data-scenario="staleWrite">Write an old copy<code>write_day</code></button>
+    <button data-scenario="undo">Undo<code>undo</code></button>
+    <button id="demo-reset" type="button">Reset demo</button>
+  </div>
+  <details class="try">
+    <summary>Things to try</summary>
+    <ol>
+      <li>Plan the day here, then press Undo at the bottom of the page.</li>
+      <li>
+        Press Markdown on the page and change a line. Before saving, press Add a task here. Save
+        then shows the other version instead of overwriting it.
+      </li>
+      <li>Write an old copy: the server refuses an edit based on a version it has replaced.</li>
+    </ol>
+  </details>
+  <details id="any-call">
+    <summary>Any tool, any arguments</summary>
+    <form id="any-form">
+      <label for="any-tool">Tool</label>
+      <select id="any-tool"></select>
+      <p id="any-description"></p>
+      <label for="any-arguments">Arguments, JSON</label>
+      <textarea id="any-arguments" rows="6" spellcheck="false"></textarea>
+      <button class="primary">Send</button>
+    </form>
+  </details>
+  <ol id="console-log" aria-label="Requests, newest first" aria-live="polite"></ol>
+</aside>
